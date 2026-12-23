@@ -24,7 +24,7 @@ der = key.private_bytes(
     encryption_algorithm=serialization.NoEncryption(),
 )
 
-cnx= st.connection("snowflake")
+cnx = st.connection("snowflake", private_key=der)
 session = cnx.session()
 ## ONLY BRING ONE COLUMN
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
