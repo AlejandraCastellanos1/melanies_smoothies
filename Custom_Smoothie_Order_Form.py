@@ -11,6 +11,18 @@ st.write(
 
 name_on_order = st.text_input("Name on smoothie:")
 st.write("The name on your Smoothie will be:", name_on_order)
+
+# Loads private key from Streamlit Cloud
+key = serialization.load_pem_private_key(
+    st.secrets["snowflake_key"]["pem"].encode(),
+    password=None,
+)
+der = key.private_bytes(
+    encoding=serialization.Encoding.DER,
+    format=serialization.PrivateFormat.PKCS8,
+    encryption_algorithm=serialization.NoEncryption(),
+)
+
 cnx= st.connection("snowflake")
 session = cnx.session()
 ## ONLY BRING ONE COLUMN
