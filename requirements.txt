@@ -3,3 +3,4 @@ snowflake-snowpark-python
 snowflake-connector-python
 cryptography
 requests
+pandas
