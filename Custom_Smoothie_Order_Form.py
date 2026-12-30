@@ -28,7 +28,7 @@ der = key.private_bytes(
 cnx = st.connection("snowflake", private_key=der)
 session = cnx.session()
 ## ONLY BRING ONE COLUMN
-my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'), col('SEARCH ON'))
+my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'), col('SEARCH_ON'))
 st.dataframe(data=my_dataframe, use_container_width=True)
 st.stop()
 
